@@ -119,7 +119,8 @@ def score(d: Diagnosis, row) -> dict:
     truth = row["fault_type"]
     cp, cr = context_scores(d, row.get("relevant_sources", ""))
     out = {
-        "case_id": row["case_id"], "config": d.config_name, "truth": truth, "pred": d.fault_type,
+        "case_id": row["case_id"], "category": row.get("category", ""), "config": d.config_name, "truth": truth,
+        "pred": d.fault_type,
         "fault_correct": float(d.fault_type == truth) if truth not in ("N/A", "Unknown") else np.nan,
         "key_fact_recall": key_fact_recall(d, row.get("key_facts", "")),
         "citation_coverage": d.citation_coverage, "faithfulness": faithfulness(d),
@@ -246,6 +247,21 @@ def summarise(abl: pd.DataFrame) -> pd.DataFrame:
     return abl.groupby("config")[cols].mean().reindex(order).round(3)
 
 
+CATEGORY_ORDER = ["diagnosis", "adversarial", "knowledge", "out_of_scope"]
+
+
+def summarise_by_category(abl: pd.DataFrame, config_name: str = "ML+improved") -> pd.DataFrame:
+    """Metrics of one configuration broken down by test-case category (diagnosis, adversarial, ...)."""
+    if "category" not in abl.columns or not abl["category"].astype(bool).any():
+        return pd.DataFrame()
+    sub = abl[abl["config"] == config_name]
+    cols = [c for c in METRICS if c in sub.columns]
+    out = sub.groupby("category")[cols].mean()
+    out.insert(0, "n_cases", sub.groupby("category")["case_id"].nunique())
+    order = [c for c in CATEGORY_ORDER if c in out.index] + [c for c in out.index if c not in CATEGORY_ORDER]
+    return out.reindex(order).round(3)
+
+
 def plot_ablation(summary: pd.DataFrame, path: Path) -> None:
     metrics = ["fault_correct", "key_fact_recall", "citation_coverage", "faithfulness"]
     fig, ax = plt.subplots(figsize=(9, 4.2))
@@ -302,6 +318,9 @@ def run_all(provider: str | None = None, model: str | None = None, judge: bool =
     summary = summarise(abl)
     abl.to_csv(out_dir / "ablation_per_case.csv", index=False)
     summary.to_csv(out_dir / "ablation_summary.csv")
+    by_cat = summarise_by_category(abl)
+    if len(by_cat):
+        by_cat.to_csv(out_dir / "results_by_category.csv")
     retr.to_csv(out_dir / "retrieval_benchmark.csv", index=False)
     casual_df.to_csv(out_dir / "casual_questions_results.csv", index=False)
     st_df.to_csv(out_dir / "stress_test.csv", index=False)
@@ -326,6 +345,10 @@ def run_all(provider: str | None = None, model: str | None = None, judge: bool =
              f"{casual.get('top1_normalised', float('nan')):.0%} |", "",
              "## Preliminary result: C0 (LLM-only) vs C1 (basic RAG)", "", c0c1.to_markdown(), "",
              "## 2 x 3 ablation (use of ML output x retrieval)", "", summary.to_markdown(), "",
+             *(["## Results by case category (ML+improved)", "",
+                "`diagnosis` = 3 HP recording + question, `adversarial` = question with a misleading premise, "
+                "`knowledge` = no signal, `out_of_scope` = must answer 'insufficient evidence'.", "",
+                by_cat.to_markdown(), ""] if len(by_cat) else []),
              "## Wrong-ML stress test", "",
              f"{int((st_df.injected_error & (st_df.policy == 'abstain')).sum())} wrong labels injected into the agent "
              "(classifier output replaced by a confident wrong class), each run under two conflict policies.", ""]
