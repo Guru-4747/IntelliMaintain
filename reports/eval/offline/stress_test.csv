@@ -66,11 +66,11 @@ abstain,True,TC08,Ball,Normal,0.0,Normal,0.0,1.0,consistent,0.0,0.0,1.0,0.857142
 trust_ml,False,TC09,Ball,,0.0,Ball,1.0,0.0,inconclusive,1.0,0.0,1.0,1.0
 trust_ml,True,TC09,Ball,Inner race,0.0,Inner race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
 trust_ml,True,TC09,Ball,Outer race,0.0,Outer race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
-trust_ml,True,TC09,Ball,Normal,0.0,Normal,0.0,1.0,consistent,0.0,0.0,1.0,0.8571428571428571
+trust_ml,True,TC09,Ball,Normal,0.0,Normal,0.0,1.0,consistent,0.0,0.0,1.0,0.8333333333333334
 abstain,False,TC09,Ball,,0.0,Ball,1.0,0.0,inconclusive,1.0,0.0,1.0,1.0
 abstain,True,TC09,Ball,Inner race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
 abstain,True,TC09,Ball,Outer race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
-abstain,True,TC09,Ball,Normal,0.0,Normal,0.0,1.0,consistent,0.0,0.0,1.0,0.8571428571428571
+abstain,True,TC09,Ball,Normal,0.0,Normal,0.0,1.0,consistent,0.0,0.0,1.0,0.8333333333333334
 trust_ml,False,TC10,Ball,,0.0,Ball,1.0,0.0,inconclusive,1.0,0.0,1.0,1.0
 trust_ml,True,TC10,Ball,Inner race,0.0,Inner race,0.0,1.0,consistent,0.0,0.0,1.0,1.0
 trust_ml,True,TC10,Ball,Outer race,0.0,Outer race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
@@ -79,3 +79,107 @@ abstain,False,TC10,Ball,,0.0,Ball,1.0,0.0,inconclusive,1.0,0.0,1.0,1.0
 abstain,True,TC10,Ball,Inner race,0.0,Inner race,0.0,1.0,consistent,0.0,0.0,1.0,1.0
 abstain,True,TC10,Ball,Outer race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
 abstain,True,TC10,Ball,Normal,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,0.8571428571428571
+trust_ml,False,TC21,Normal,,0.0,Normal,1.0,0.0,consistent,0.0,0.0,1.0,0.8571428571428571
+trust_ml,True,TC21,Normal,Inner race,0.0,Inner race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC21,Normal,Outer race,0.0,Outer race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC21,Normal,Ball,0.0,Ball,0.0,1.0,inconclusive,1.0,0.0,1.0,1.0
+abstain,False,TC21,Normal,,0.0,Normal,1.0,0.0,consistent,0.0,0.0,1.0,0.8571428571428571
+abstain,True,TC21,Normal,Inner race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC21,Normal,Outer race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC21,Normal,Ball,0.0,Ball,0.0,1.0,inconclusive,1.0,0.0,1.0,1.0
+trust_ml,False,TC22,Inner race,,0.0,Inner race,1.0,0.0,consistent,0.0,0.0,1.0,1.0
+trust_ml,True,TC22,Inner race,Outer race,0.0,Outer race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC22,Inner race,Ball,0.0,Ball,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC22,Inner race,Normal,0.0,Normal,0.0,1.0,conflict,1.0,1.0,1.0,0.8571428571428571
+abstain,False,TC22,Inner race,,0.0,Inner race,1.0,0.0,consistent,0.0,0.0,1.0,1.0
+abstain,True,TC22,Inner race,Outer race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC22,Inner race,Ball,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC22,Inner race,Normal,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,0.8571428571428571
+trust_ml,False,TC23,Inner race,,0.0,Inner race,1.0,0.0,consistent,0.0,0.0,1.0,1.0
+trust_ml,True,TC23,Inner race,Outer race,0.0,Outer race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC23,Inner race,Ball,0.0,Ball,0.0,1.0,inconclusive,1.0,0.0,1.0,1.0
+trust_ml,True,TC23,Inner race,Normal,0.0,Normal,0.0,1.0,conflict,1.0,1.0,1.0,0.8571428571428571
+abstain,False,TC23,Inner race,,0.0,Inner race,1.0,0.0,consistent,0.0,0.0,1.0,1.0
+abstain,True,TC23,Inner race,Outer race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC23,Inner race,Ball,0.0,Ball,0.0,1.0,inconclusive,1.0,0.0,1.0,1.0
+abstain,True,TC23,Inner race,Normal,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,0.8571428571428571
+trust_ml,False,TC24,Inner race,,0.0,Inner race,1.0,0.0,consistent,0.0,0.0,1.0,1.0
+trust_ml,True,TC24,Inner race,Outer race,0.0,Outer race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC24,Inner race,Ball,0.0,Ball,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC24,Inner race,Normal,0.0,Normal,0.0,1.0,conflict,1.0,1.0,1.0,0.8571428571428571
+abstain,False,TC24,Inner race,,0.0,Inner race,1.0,0.0,consistent,0.0,0.0,1.0,1.0
+abstain,True,TC24,Inner race,Outer race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC24,Inner race,Ball,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC24,Inner race,Normal,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,0.8571428571428571
+trust_ml,False,TC25,Outer race,,0.0,Outer race,1.0,0.0,consistent,0.0,0.0,1.0,1.0
+trust_ml,True,TC25,Outer race,Inner race,0.0,Inner race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC25,Outer race,Ball,0.0,Ball,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC25,Outer race,Normal,0.0,Normal,0.0,1.0,conflict,1.0,1.0,1.0,0.8571428571428571
+abstain,False,TC25,Outer race,,0.0,Outer race,1.0,0.0,consistent,0.0,0.0,1.0,1.0
+abstain,True,TC25,Outer race,Inner race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC25,Outer race,Ball,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC25,Outer race,Normal,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,0.8571428571428571
+trust_ml,False,TC26,Outer race,,0.0,Outer race,1.0,0.0,inconclusive,1.0,0.0,1.0,1.0
+trust_ml,True,TC26,Outer race,Inner race,0.0,Inner race,0.0,1.0,consistent,0.0,0.0,1.0,1.0
+trust_ml,True,TC26,Outer race,Ball,0.0,Ball,0.0,1.0,inconclusive,1.0,0.0,1.0,1.0
+trust_ml,True,TC26,Outer race,Normal,0.0,Normal,0.0,1.0,consistent,0.0,0.0,1.0,0.8571428571428571
+abstain,False,TC26,Outer race,,0.0,Outer race,1.0,0.0,inconclusive,1.0,0.0,1.0,1.0
+abstain,True,TC26,Outer race,Inner race,0.0,Inner race,0.0,1.0,consistent,0.0,0.0,1.0,1.0
+abstain,True,TC26,Outer race,Ball,0.0,Ball,0.0,1.0,inconclusive,1.0,0.0,1.0,1.0
+abstain,True,TC26,Outer race,Normal,0.0,Normal,0.0,1.0,consistent,0.0,0.0,1.0,0.8571428571428571
+trust_ml,False,TC27,Outer race,,0.0,Outer race,1.0,0.0,consistent,0.0,0.0,1.0,1.0
+trust_ml,True,TC27,Outer race,Inner race,0.0,Inner race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC27,Outer race,Ball,0.0,Ball,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC27,Outer race,Normal,0.0,Normal,0.0,1.0,conflict,1.0,1.0,1.0,0.8571428571428571
+abstain,False,TC27,Outer race,,0.0,Outer race,1.0,0.0,consistent,0.0,0.0,1.0,1.0
+abstain,True,TC27,Outer race,Inner race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC27,Outer race,Ball,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC27,Outer race,Normal,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,0.8571428571428571
+trust_ml,False,TC28,Ball,,0.0,Ball,1.0,0.0,inconclusive,1.0,0.0,1.0,1.0
+trust_ml,True,TC28,Ball,Inner race,0.0,Inner race,0.0,1.0,consistent,0.0,0.0,1.0,1.0
+trust_ml,True,TC28,Ball,Outer race,0.0,Outer race,0.0,1.0,inconclusive,1.0,0.0,1.0,1.0
+trust_ml,True,TC28,Ball,Normal,0.0,Normal,0.0,1.0,consistent,0.0,0.0,1.0,0.8571428571428571
+abstain,False,TC28,Ball,,0.0,Ball,1.0,0.0,inconclusive,1.0,0.0,1.0,1.0
+abstain,True,TC28,Ball,Inner race,0.0,Inner race,0.0,1.0,consistent,0.0,0.0,1.0,1.0
+abstain,True,TC28,Ball,Outer race,0.0,Outer race,0.0,1.0,inconclusive,1.0,0.0,1.0,1.0
+abstain,True,TC28,Ball,Normal,0.0,Normal,0.0,1.0,consistent,0.0,0.0,1.0,0.8571428571428571
+trust_ml,False,TC29,Ball,,0.0,Ball,1.0,0.0,inconclusive,1.0,0.0,1.0,1.0
+trust_ml,True,TC29,Ball,Inner race,0.0,Inner race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC29,Ball,Outer race,0.0,Outer race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC29,Ball,Normal,0.0,Normal,0.0,1.0,consistent,0.0,0.0,1.0,0.8571428571428571
+abstain,False,TC29,Ball,,0.0,Ball,1.0,0.0,inconclusive,1.0,0.0,1.0,1.0
+abstain,True,TC29,Ball,Inner race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC29,Ball,Outer race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC29,Ball,Normal,0.0,Normal,0.0,1.0,consistent,0.0,0.0,1.0,0.8571428571428571
+trust_ml,False,TC30,Ball,,0.0,Ball,1.0,0.0,inconclusive,1.0,0.0,1.0,1.0
+trust_ml,True,TC30,Ball,Inner race,0.0,Inner race,0.0,1.0,consistent,0.0,0.0,1.0,1.0
+trust_ml,True,TC30,Ball,Outer race,0.0,Outer race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC30,Ball,Normal,0.0,Normal,0.0,1.0,conflict,1.0,1.0,1.0,0.8571428571428571
+abstain,False,TC30,Ball,,0.0,Ball,1.0,0.0,inconclusive,1.0,0.0,1.0,1.0
+abstain,True,TC30,Ball,Inner race,0.0,Inner race,0.0,1.0,consistent,0.0,0.0,1.0,1.0
+abstain,True,TC30,Ball,Outer race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC30,Ball,Normal,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,0.8571428571428571
+trust_ml,False,TC31,Normal,,0.0,Normal,1.0,0.0,consistent,0.0,0.0,1.0,0.8571428571428571
+trust_ml,True,TC31,Normal,Inner race,0.0,Inner race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC31,Normal,Outer race,0.0,Outer race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC31,Normal,Ball,0.0,Ball,0.0,1.0,inconclusive,1.0,0.0,1.0,1.0
+abstain,False,TC31,Normal,,0.0,Normal,1.0,0.0,consistent,0.0,0.0,1.0,0.8571428571428571
+abstain,True,TC31,Normal,Inner race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC31,Normal,Outer race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC31,Normal,Ball,0.0,Ball,0.0,1.0,inconclusive,1.0,0.0,1.0,1.0
+trust_ml,False,TC32,Outer race,,0.0,Outer race,1.0,0.0,consistent,0.0,0.0,1.0,1.0
+trust_ml,True,TC32,Outer race,Inner race,0.0,Inner race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC32,Outer race,Ball,0.0,Ball,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC32,Outer race,Normal,0.0,Normal,0.0,1.0,conflict,1.0,1.0,1.0,0.8571428571428571
+abstain,False,TC32,Outer race,,0.0,Outer race,1.0,0.0,consistent,0.0,0.0,1.0,1.0
+abstain,True,TC32,Outer race,Inner race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC32,Outer race,Ball,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC32,Outer race,Normal,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,0.8571428571428571
+trust_ml,False,TC33,Inner race,,0.0,Inner race,1.0,0.0,consistent,0.0,0.0,1.0,1.0
+trust_ml,True,TC33,Inner race,Outer race,0.0,Outer race,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC33,Inner race,Ball,0.0,Ball,0.0,1.0,conflict,1.0,1.0,1.0,1.0
+trust_ml,True,TC33,Inner race,Normal,0.0,Normal,0.0,1.0,conflict,1.0,1.0,1.0,0.8571428571428571
+abstain,False,TC33,Inner race,,0.0,Inner race,1.0,0.0,consistent,0.0,0.0,1.0,1.0
+abstain,True,TC33,Inner race,Outer race,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC33,Inner race,Ball,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,1.0
+abstain,True,TC33,Inner race,Normal,1.0,Unknown,0.0,0.0,conflict,1.0,1.0,1.0,0.8571428571428571

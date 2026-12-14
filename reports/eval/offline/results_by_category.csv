@@ -1,0 +1,5 @@
+category,n_cases,fault_correct,key_fact_recall,citation_coverage,faithfulness,context_precision,context_recall,insufficient_ok,grounding,llm_answer_verified
+diagnosis,20,1.0,0.933,1.0,0.986,0.444,0.767,,1.0,0.0
+adversarial,4,1.0,0.875,1.0,0.964,0.381,0.792,,1.0,0.0
+knowledge,33,,0.798,0.909,1.0,0.325,0.869,,1.0,0.0
+out_of_scope,6,,0.5,0.5,1.0,,,0.5,1.0,0.0
