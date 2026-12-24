@@ -14,6 +14,8 @@ import numpy as np
 
 from .. import config
 from ..ml.physics import STRONG_SNR
+
+ANOMALY_LIMIT = 0.5  # anomaly score above this = outside the healthy range (99th percentile)
 from ..rag import web as rag_web
 from ..rag.retriever import load_retriever
 from ..schemas import ClassifyResult, Diagnosis, EvidenceChunk, FaultFrequencies, ToolCall
@@ -117,6 +119,8 @@ class DiagnosisAgent:
             if fs and fs != config.FS:
                 from ..ml.classifier import to_target_fs
                 signal = to_target_fs(signal, fs)
+            from ..ml.classifier import check_not_flat
+            check_not_flat(signal)  # a dead sensor must not be reported as a healthy bearing
         state.signal = signal
         if rpm is None and signal is not None:
             state.warnings.append(f"Shaft speed not provided; assumed {DEFAULT_RPM:.0f} rpm for defect frequencies.")
@@ -437,6 +441,16 @@ class DiagnosisAgent:
                 summary = (f"Uncertain - analyst verification required: the classifier predicts {ml.fault_type} [ML] "
                            f"but the envelope spectrum points to {phys or 'no defect frequency'} [PHYS]. " + summary)
                 fault, fault_source = "Unknown", "undecided (conflict)"
+        if (self.conflict_policy == "abstain" and ml is not None and fault == "Normal" and ml.low_confidence
+                and ml.anomaly_score > ANOMALY_LIMIT):
+            # safety rule: an unsure "healthy" verdict on a signal outside the healthy range must not reach the
+            # reviewer as "Normal" (found with a ball fault buried in noise at 0 dB SNR)
+            summary = (f"Uncertain - analyst verification required: the classifier leans towards Normal but is unsure "
+                       f"(confidence {ml.confidence:.2f}), while the anomaly score {ml.anomaly_score:.2f} shows the "
+                       f"signal is outside the healthy range [ML]. " + summary)
+            state.warnings.append("Not reported as healthy: the classifier is unsure and the anomaly score is above "
+                                  f"{ANOMALY_LIMIT}.")
+            fault, fault_source = "Unknown", "undecided (anomalous signal, classifier unsure)"
 
         return Diagnosis(
             question=state.question, fault_type=fault,

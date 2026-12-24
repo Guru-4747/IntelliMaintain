@@ -59,6 +59,19 @@ def cnn_ready() -> bool:
     return cnn.torch_available() and cnn.CNN_PATH.exists()
 
 
+FLAT_STD_G = 1e-6  # below this the signal carries no vibration information
+
+
+def check_not_flat(x: np.ndarray) -> None:
+    """Refuse a flat signal (dead or disconnected sensor, all zeros or a constant offset).
+
+    Without this check a dead sensor was classified as 'Normal', i.e. reported as a healthy bearing.
+    """
+    if float(np.std(x)) < FLAT_STD_G:
+        raise ValueError("Signal is flat (no vibration): the sensor may be dead, disconnected or saturated. "
+                         "Check the sensor and the file before diagnosing.")
+
+
 def anomaly_from_raw(raw: float, q50: float, q99: float) -> float:
     """Map an Isolation Forest outlier score to 0..1 without saturating.
 
@@ -119,6 +132,7 @@ def classify_signal(signal: np.ndarray, fs: int | None = config.FS, override_lab
         raise ValueError(
             f"Signal too short: {len(x)} samples at {config.FS} Hz; need at least {config.WINDOW}."
         )
+    check_not_flat(x)
     b = load_bundle(str(ACTIVE_MODEL_PATH))
     windows = sliding_windows(x, b["window"], b["overlap"])
     X = window_features(windows)  # hand-crafted features: RF input and anomaly detector input
