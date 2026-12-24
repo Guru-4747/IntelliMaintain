@@ -15,6 +15,7 @@ import numpy as np
 from .. import config
 from ..ml.physics import STRONG_SNR
 
+ESSENTIAL_TOOLS = ("classify_signal", "fault_frequency_calc")  # never skipped by the step limit
 ANOMALY_LIMIT = 0.5  # anomaly score above this = outside the healthy range (99th percentile)
 from ..rag import web as rag_web
 from ..rag.retriever import load_retriever
@@ -132,6 +133,10 @@ class DiagnosisAgent:
             state.ff = ff
             state.done.add("fault_frequency_calc")
 
+        # the signal tools always run first: a loaded signal must never be answered without its diagnosis,
+        # whatever the planner chooses or how low the tool-call limit is set
+        self._do_classify(state, override_label)
+        self._do_physics(state)
         if self.planner == "llm" and not self.llm.is_offline:
             self._run_llm_planner(state, override_label)
         self._run_fixed_plan(state, override_label)  # completes whatever the LLM planner did not do
@@ -139,7 +144,7 @@ class DiagnosisAgent:
 
     # ================================================================== tools
     def _call(self, state: _State, tool: str, args: dict, fn) -> object:
-        if len(state.trace) >= self.max_steps:
+        if tool not in ESSENTIAL_TOOLS and len(state.trace) >= self.max_steps:
             state.warnings.append(f"Step limit ({self.max_steps}) reached; skipped {tool}.")
             return None
         step = len(state.trace) + 1

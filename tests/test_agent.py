@@ -82,7 +82,9 @@ def test_agent_out_of_scope_question_is_refused():
 
 def test_agent_step_limit(demo_signal):
     d = DiagnosisAgent(LLM("offline"), max_steps=1).run("q", signal=demo_signal, rpm=1797)
-    assert len(d.tool_trace) == 1 and any("Step limit" in w for w in d.warnings)
+    # the signal tools always run; the limit still blocks everything else (retrieval, web) with a warning
+    assert [t.tool for t in d.tool_trace] == ["classify_signal", "fault_frequency_calc"]
+    assert any("Step limit" in w for w in d.warnings)
 
 
 def test_conflict_policy_abstains_on_wrong_label():

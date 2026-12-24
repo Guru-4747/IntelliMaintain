@@ -412,9 +412,15 @@ with tab_diag:
                                         color=theme.GREEN if an < 0.5 else theme.ORANGE if an < 0.7 else theme.RED,
                                         bar=an, bar_color=theme.CYAN), unsafe_allow_html=True)
         else:
-            m2.markdown(theme.card_html("", "ML class", "not used",
-                                        "ML tools switched off" if not use_ml else "No vibration signal given",
-                                        color=theme.MUTED),
+            had_signal = st.session_state.get("diag_signal") is not None
+            ml_err = next((w.split(": ", 1)[-1] for w in d.warnings if "classify_signal" in w), "")
+            why = ("ML tools switched off" if not use_ml else
+                   f"Classifier failed: {ml_err[:80]}" if had_signal and ml_err else
+                   "Classifier did not run - see notes below" if had_signal else "No vibration signal given")
+            m2.markdown(theme.card_html("", "ML class", "not used", why,
+                                        color=theme.RED if had_signal and use_ml else theme.MUTED),
+                        unsafe_allow_html=True)
+            m3.markdown(theme.card_html("", "Anomaly score", "-", "needs the classifier", color=theme.MUTED),
                         unsafe_allow_html=True)
         if d.fault_frequencies and d.fault_frequencies.envelope_match:
             ff = d.fault_frequencies
