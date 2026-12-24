@@ -23,7 +23,7 @@ class ClassifyResult(BaseModel):
     class_probabilities: dict[str, float] = Field(default_factory=dict)
     window_votes: dict[str, int] = Field(default_factory=dict, description="How many windows voted for each class")
     n_windows: int = 0
-    anomaly_score: float = Field(0.0, description="0 = looks healthy, 1 = strongly anomalous (Isolation Forest)")
+    anomaly_score: float = Field(0.0, description="0 = looks healthy, >0.5 = outside the healthy range, ->1 = strongly anomalous (Isolation Forest)")
     low_confidence: bool = False
     key_features: dict[str, float] = Field(default_factory=dict, description="RMS, kurtosis, crest factor ... of the signal")
     model_name: str = "RandomForest"

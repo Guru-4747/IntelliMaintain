@@ -59,6 +59,17 @@ def cnn_ready() -> bool:
     return cnn.torch_available() and cnn.CNN_PATH.exists()
 
 
+def anomaly_from_raw(raw: float, q50: float, q99: float) -> float:
+    """Map an Isolation Forest outlier score to 0..1 without saturating.
+
+    0 = typical healthy window (median of the healthy training scores), 0.5 = 99th percentile of healthy
+    (the edge of the healthy range), approaching 1 the further the signal lies outside it. The old linear
+    mapping clipped at the 99th percentile, so every fault recording showed exactly 1.00.
+    """
+    z = max(raw - q50, 0.0) / max(q99 - q50, 1e-9)
+    return float(1.0 - 0.5 ** z)
+
+
 def similar_cases(X: np.ndarray, bundle: dict, k: int = 3) -> list[dict]:
     """Nearest CWRU recordings to this signal in standardised feature space (case-based evidence)."""
     prof = bundle.get("case_profiles")
@@ -128,8 +139,7 @@ def classify_signal(signal: np.ndarray, fs: int | None = config.FS, override_lab
     conf = float(mean_p.max())
 
     raw = -b["iso"].score_samples(X)
-    span = max(b["iso_q99"] - b["iso_q50"], 1e-9)
-    anomaly = float(np.clip((np.median(raw) - b["iso_q50"]) / span, 0.0, 1.0))
+    anomaly = anomaly_from_raw(float(np.median(raw)), b["iso_q50"], b["iso_q99"])
 
     if override_label is not None:
         if override_label not in labels:

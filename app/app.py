@@ -408,8 +408,8 @@ with tab_diag:
                                         "Calibrated probability", color=theme.TEXT, bar=conf, bar_color=conf_color),
                         unsafe_allow_html=True)
             an = d.ml_result.anomaly_score
-            m3.markdown(theme.card_html("", "Anomaly score", f"{an:.2f}", "0 = healthy · 1 = anomalous",
-                                        color=theme.GREEN if an < 0.3 else theme.ORANGE if an < 0.7 else theme.RED,
+            m3.markdown(theme.card_html("", "Anomaly score", f"{an:.2f}", "0 = healthy · above 0.5 = outside healthy range",
+                                        color=theme.GREEN if an < 0.5 else theme.ORANGE if an < 0.7 else theme.RED,
                                         bar=an, bar_color=theme.CYAN), unsafe_allow_html=True)
         else:
             m2.markdown(theme.card_html("", "ML class", "not used",
